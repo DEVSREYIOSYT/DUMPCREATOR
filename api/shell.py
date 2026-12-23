@@ -151,6 +151,59 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
 #licNotice:empty{display:none}
 #licNotice .notice{width:100%;margin:0 0 6px}
 #licInfo{font-size:11px;padding:5px 10px;min-width:0;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== TEMA v2 · futurista profesional ===== */
+:root{--a2:#8b5cf6;--ok2:#34d399;--glow:0 0 28px -6px #00e5ff66}
+html,body{background:#03050a}
+.bg:before{opacity:.45}
+.glass{position:relative;background:linear-gradient(160deg,rgba(18,28,52,.86),rgba(7,12,24,.92));border:1px solid rgba(0,229,255,.14);border-radius:22px;box-shadow:0 26px 60px -24px #000,inset 0 1px 0 rgba(255,255,255,.05)}
+.glass:before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,#00e5ff88,#8b5cf688,transparent);pointer-events:none}
+h1,h2,h3{font-family:Orbitron,Inter,sans-serif;font-weight:700;letter-spacing:1px}
+.card-main{overflow:hidden}
+.card-main h1{background:linear-gradient(90deg,#ffffff,#7dd3fc 60%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px}
+.logo{width:88px;height:88px;border-radius:28px;background:radial-gradient(circle at 30% 20%,#00e5ff33,transparent 60%),linear-gradient(135deg,#0b1a33,#1c1243);box-shadow:inset 0 0 0 1px #00e5ff59,0 0 56px -8px #00e5ffaa;position:relative}
+.logo:after{content:"";position:absolute;inset:-6px;border-radius:32px;border:1px dashed #00e5ff40;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo svg{width:40px;height:40px;filter:drop-shadow(0 0 8px #00e5ffaa)}
+.keyin{background:#050a16cc;border:1px solid #17305a;border-radius:16px;padding:15px;font-size:16px}
+.keyin:focus{border-color:#00e5ff;box-shadow:0 0 0 4px #00e5ff1f,0 0 24px -6px #00e5ff66}
+.btn{background:linear-gradient(120deg,#00e5ff,#3b82f6 62%,#8b5cf6);color:#021018;border-radius:16px;padding:14px 20px;font-weight:700;letter-spacing:.2px;box-shadow:0 12px 30px -10px #00e5ffb0,inset 0 1px 0 #ffffff66}
+.btn:hover{filter:brightness(1.1);box-shadow:0 16px 36px -10px #00e5ffcc,inset 0 1px 0 #ffffff66}
+.btn.g{background:#0b1426;color:#7dd3fc;box-shadow:inset 0 0 0 1px #00e5ff40}
+.btn.g:hover{background:#10203a}
+input,select,textarea{background:#060c19d9;border:1px solid #1a2d52;border-radius:14px}
+input:focus,select:focus,textarea:focus{border-color:#00e5ff;box-shadow:0 0 0 4px #00e5ff1c}
+label.f{color:#7f95bb;font-size:11px;font-weight:600}
+.msg{font-weight:500}
+.pill{border-radius:99px;padding:6px 12px;background:linear-gradient(90deg,#00e5ff18,#8b5cf61a);box-shadow:inset 0 0 0 1px #00e5ff40}
+.pill.ok{box-shadow:inset 0 0 0 1px #34d39966}
+header{background:rgba(3,5,10,.78);border-bottom:1px solid rgba(0,229,255,.12)}
+.brand{font:800 15px Orbitron;letter-spacing:1.5px}
+.brand .mini{background:linear-gradient(135deg,#00e5ff2e,#8b5cf62e);box-shadow:inset 0 0 0 1px #00e5ff40,0 0 22px -4px #00e5ff88}
+nav button{border-radius:14px;padding:10px 13px;font-weight:600}
+nav button.on,nav button:hover{background:linear-gradient(135deg,#00e5ff1a,#8b5cf61a);box-shadow:inset 0 0 0 1px #00e5ff55,0 0 18px -6px #00e5ff77}
+nav button.on svg.i{filter:drop-shadow(0 0 6px #00e5ffaa)}
+.icon-btn{background:#0a1222;border-radius:12px}
+.stat{padding:18px}
+.stat .ic{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#00e5ff24,#8b5cf624);box-shadow:inset 0 0 0 1px #00e5ff33;color:#67e8f9}
+.stat .ic svg.i{filter:drop-shadow(0 0 6px #00e5ff88)}
+.stat b{font:800 22px Orbitron;background:linear-gradient(90deg,#ffffff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{text-transform:uppercase;letter-spacing:.8px;font-size:11px;font-weight:600}
+.sec>h2{font:700 13px Orbitron;letter-spacing:1.4px;text-transform:uppercase;color:#7dd3fc}
+.sec>h2 svg.i{filter:drop-shadow(0 0 6px #00e5ff99)}
+.kcard{transition:transform .22s,box-shadow .22s,border-color .22s;border-color:#00e5ff22}
+.kcard:hover{transform:translateY(-3px);box-shadow:0 24px 50px -22px #00e5ff55;border-color:#00e5ff55}
+.kh code{font:700 14px ui-monospace,monospace;background:linear-gradient(90deg,#e0faff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kinfo>div{background:#070d1ccc;border-radius:14px;border-color:#17305a}
+.sbtn{background:#0a1426;border-color:#17305a;border-radius:12px}
+.sbtn:hover{box-shadow:0 0 14px -4px #00e5ff77}
+.chip{background:#0a1426;border-color:#17305a}
+.chip:hover{box-shadow:0 0 12px -4px #00e5ff77}
+.up{border-radius:20px;border-color:#00e5ff50;background:linear-gradient(160deg,#0a1426aa,#060b16aa)}
+.up:hover{box-shadow:0 0 30px -8px #00e5ff66}
+dialog{background:linear-gradient(160deg,#111c35,#070c18);border-radius:22px}
+.toast{border-radius:16px;background:linear-gradient(160deg,#111c35,#070c18)}
+.frame{border-radius:20px;border-color:#00e5ff33;box-shadow:0 0 40px -16px #00e5ff44}
 </style>
 </head>
 <body>
@@ -163,6 +216,13 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 18v2h16v-2"/></symbol>
  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+ <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.9-9.9A7 7 0 0 1 20 10a4 4 0 0 1-1 8H7z"/></symbol>
+ <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
@@ -226,7 +286,7 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
 <!-- ===== 4. PANEL ADMIN ===== -->
 <section id="adm" class="hide">
  <header>
-  <div class="brand"><div class="mini"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>ADMIN</div>
+  <div class="brand"><div class="mini"><svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg></div><span>ADMIN</span></div>
   <nav>
    <button data-tab="keys" class="on"><svg class="i" viewBox="0 0 24 24"><use href="#i-key"/></svg>Keys</button>
    <button data-tab="avisos"><svg class="i" viewBox="0 0 24 24"><use href="#i-bell"/></svg>Avisos</button>
@@ -238,9 +298,9 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
  <main>
   <div id="t-keys">
    <div class="stats">
-    <div class="glass card stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-key"/></svg></div><div><small>Creadas</small><b id="stTot">0</b></div></div>
-    <div class="glass card stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-users"/></svg></div><div><small>En uso</small><b id="stUso">0</b></div></div>
-    <div class="glass card stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></div><div><small>Libres</small><b id="stLib">0</b></div></div>
+    <div class="glass card stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-layers"/></svg></div><div><small>Creadas</small><b id="stTot">0</b></div></div>
+    <div class="glass card stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-activity"/></svg></div><div><small>En uso</small><b id="stUso">0</b></div></div>
+    <div class="glass card stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-lock"/></svg></div><div><small>Libres</small><b id="stLib">0</b></div></div>
     <div class="glass card stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-pause"/></svg></div><div><small>Pausadas</small><b id="stPau">0</b></div></div>
    </div>
 
