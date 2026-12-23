@@ -204,6 +204,17 @@ nav button.on svg.i{filter:drop-shadow(0 0 6px #00e5ffaa)}
 dialog{background:linear-gradient(160deg,#111c35,#070c18);border-radius:22px}
 .toast{border-radius:16px;background:linear-gradient(160deg,#111c35,#070c18)}
 .frame{border-radius:20px;border-color:#00e5ff33;box-shadow:0 0 40px -16px #00e5ff44}
+
+/* formulario de keys ordenado */
+.kform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kform .field{margin:0;min-width:0}
+.kform .full{grid-column:1/-1}
+.kform input,.kform select{height:50px}
+.kform .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kform .chip{text-align:center;padding:9px 6px;border-radius:12px;font-size:13px}
+.kform .chip.on{background:linear-gradient(135deg,#00e5ff26,#8b5cf626);color:#e0faff;box-shadow:inset 0 0 0 1px #00e5ff99}
+.kform .btn{width:100%;height:52px;margin-top:4px}
+@media(max-width:420px){.kform .chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -306,12 +317,12 @@ dialog{background:linear-gradient(160deg,#111c35,#070c18);border-radius:22px}
 
    <div class="sec"><h2><svg class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Crear keys</h2>
     <div class="glass card">
-     <div class="gform">
+     <div class="kform">
       <div class="field"><label class="f">Cantidad</label><input id="kN" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
-      <div class="field"><label class="f">Días</label><input id="kD" type="number" min="1" max="3650" value="30" inputmode="numeric"><div class="chips" id="kChips"></div></div>
       <div class="field"><label class="f">Dispositivos</label><select id="kM"><option value="1">1 dispositivo</option><option value="2">2 dispositivos</option><option value="3">3 dispositivos</option></select></div>
-      <div class="field"><label class="f">Etiqueta (opcional)</label><input id="kL" placeholder="Ej: Juan"></div>
-      <button class="btn" id="kMake"><svg class="i" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Generar</button>
+      <div class="field full"><label class="f">Duración (días)</label><input id="kD" type="number" min="1" max="3650" value="30" inputmode="numeric"><div class="chips" id="kChips"></div></div>
+      <div class="field full"><label class="f">Etiqueta (opcional)</label><input id="kL" placeholder="Ej: Juan"></div>
+      <button class="btn full" id="kMake"><svg class="i" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Generar keys</button>
      </div>
      <div class="lastbox" id="lastBox"></div>
     </div>
@@ -612,7 +623,9 @@ function genKey() {
 }
 const CHIPS = [[1,"1 día"],[7,"7 días"],[30,"1 mes"],[90,"3 meses"],[180,"6 meses"],[365,"1 año"]];
 $("kChips").innerHTML = CHIPS.map(([v, t]) => `<button type="button" class="chip" data-d="${v}">${t}</button>`).join("");
-$("kChips").onclick = e => { const b = e.target.closest("[data-d]"); if (b) $("kD").value = b.dataset.d; };
+$("kChips").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; $("kD").value = b.dataset.d; markChip(); };
+function markChip() { document.querySelectorAll("#kChips .chip").forEach(c => c.classList.toggle("on", c.dataset.d === $("kD").value)); }
+$("kD").addEventListener("input", markChip); markChip();
 
 $("kMake").onclick = async () => {
   const n = clamp($("kN").value, 1, 50), days = clamp($("kD").value, 1, 3650), max = clamp($("kM").value, 1, 3);
