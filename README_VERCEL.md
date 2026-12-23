@@ -22,7 +22,7 @@ El admin se abre escribiendo `/admin` en la dirección del navegador.
    - Activa **Correo/contraseña**. Es para el admin.
 3. **Authentication → Users → Add user**: crea tu cuenta de admin con tu correo y contraseña.
    Debe ser la cuenta con UID `yblhPd5u7mT11cVnlXVuAotMTr73`. Si Firebase le asigna otro UID, avísame y lo cambio en el código y en las reglas.
-4. **Realtime Database → Reglas**: pega el contenido de `database.rules.json` y publica.
+4. **Realtime Database → Reglas**: pega el contenido de `database.rules.json` y publica. Si ya tenías las reglas anteriores, reemplázalas por completo; la versión nueva es necesaria para el modo de 1 a 3 dispositivos.
 
 ## 2. Publicar en Vercel
 1. Sube la carpeta `FORJA_DRAKENX7_VERCEL` a un repositorio de GitHub.
@@ -32,16 +32,22 @@ El admin se abre escribiendo `/admin` en la dirección del navegador.
 
 ## 3. Primer uso
 1. Abre `/admin`, entra con tu cuenta de admin.
-2. En **Keys** elige cantidad, duración (1 día, 7 días, 1 mes, 3 meses, 6 meses o 1 año) y etiqueta. Pulsa **Generar** y copia la key.
+2. En **Keys** elige cantidad, días (escribe el número que quieras o usa los atajos), dispositivos permitidos (1, 2 o 3) y etiqueta. Pulsa **Generar** y copia la key o los datos.
 3. Entrega la key al usuario. Él la escribe en `/` y entra al generador.
 
 ## Funciones del admin
-- **Keys**: crear (hasta 50 a la vez), ver si están libres o usadas, copiar y eliminar.
+- **Keys**: crear (hasta 50 a la vez), con duración personalizada y de 1 a 3 dispositivos. Cada tarjeta muestra estado (Libre, En uso, Pausada, Vencida), fecha de creación, fecha de activación y fecha de término.
+  - **Copiar key** copia solo la key. **Copiar datos** copia la key con creación y vencimiento.
+  - **Editar**: cambia etiqueta, días y dispositivos máximos. Si la key ya está activa, cambiar los días ajusta su vencimiento.
+  - **Reset**: libera todos los dispositivos. Quien la use tendrá que volver a ingresarla. Los días no se reinician.
+  - **Pausar / Reanudar**: mientras está pausada nadie puede entrar y el tiempo restante queda congelado. Al reanudar, sigue corriendo desde donde se quedó.
+  - **Eliminar**: borra la key. Quien la estuviera usando pierde el acceso.
+- Los días empiezan a contar desde el primer uso de la key, no desde que se crea.
 - **Avisos**: publicar mantenimiento, aviso o urgente para todos. Puede tener fecha de fin. Se quita con un botón.
 - **Actualizar**: subir el archivo `.py` con versión y notas. Los usuarios lo descargan desde el icono de descarga del generador.
 - **Generador**: el admin también puede usarlo sin key.
 
 ## Notas de seguridad
-- Cada key se puede usar en un solo navegador. Si el usuario cambia de equipo o borra los datos del navegador, la key quedará "en uso"; hoy esto se corrige eliminando la key y creando una nueva.
+- Cada key permite de 1 a 3 dispositivos (navegadores). Si el usuario cambia de equipo, el admin puede usar **Reset** para liberar los lugares ocupados.
 - La licencia se verifica en el navegador. Para bloquear también el acceso directo a `/app` hay que verificar el token de Firebase en el servidor, con una cuenta de servicio.
 - Las actualizaciones `.py` se descargan manualmente. Para que el servidor de Vercel cambie de código, hay que reemplazar el archivo en GitHub y volver a desplegar.

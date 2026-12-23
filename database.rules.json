@@ -5,8 +5,18 @@
       "$k": {
         ".read": "auth != null",
         ".write": "auth != null && auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73'",
-        "usedBy": {
-          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        "devices": {
+          "$slot": {
+            ".write": "auth != null && ((!newData.exists() && data.val() === auth.uid) || (!data.exists() && newData.val() === auth.uid && ($slot === 's1' || ($slot === 's2' && (!root.child('keys/' + $k + '/max').exists() || root.child('keys/' + $k + '/max').val() >= 2)) || ($slot === 's3' && (!root.child('keys/' + $k + '/max').exists() || root.child('keys/' + $k + '/max').val() >= 3))) && (!root.child('keys/' + $k + '/paused').exists() || root.child('keys/' + $k + '/paused').val() !== true) && (!root.child('keys/' + $k + '/expires').exists() || root.child('keys/' + $k + '/expires').val() > now) && (!root.child('keys/' + $k + '/usedBy').exists() || root.child('keys/' + $k + '/usedBy').val() === auth.uid)))"
+          }
+        },
+        "activatedAt": {
+          ".write": "auth != null && !data.exists() && (root.child('keys/' + $k + '/devices/s1').val() === auth.uid || root.child('keys/' + $k + '/devices/s2').val() === auth.uid || root.child('keys/' + $k + '/devices/s3').val() === auth.uid)",
+          ".validate": "newData.isNumber() && newData.val() <= now + 3600000"
+        },
+        "expires": {
+          ".write": "auth != null && !data.exists() && root.child('keys/' + $k + '/activatedAt').exists() && (root.child('keys/' + $k + '/devices/s1').val() === auth.uid || root.child('keys/' + $k + '/devices/s2').val() === auth.uid || root.child('keys/' + $k + '/devices/s3').val() === auth.uid)",
+          ".validate": "newData.isNumber() && newData.val() <= now + root.child('keys/' + $k + '/days').val() * 86400000 + 3600000"
         }
       }
     },
@@ -14,8 +24,7 @@
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73')",
         "license": {
-          ".write": "auth != null && (auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73' || (auth.uid === $uid && root.child('keys').child(newData.child('key').val()).child('usedBy').val() === $uid))",
-          ".validate": "newData.hasChildren(['key','expires']) && (auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73' || newData.child('expires').val() <= now + root.child('keys').child(newData.child('key').val()).child('days').val() * 86400000 + 3600000)"
+          ".write": "auth != null && (auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73' || (auth.uid === $uid && newData.hasChild('key') && (root.child('keys/' + newData.child('key').val() + '/devices/s1').val() === $uid || root.child('keys/' + newData.child('key').val() + '/devices/s2').val() === $uid || root.child('keys/' + newData.child('key').val() + '/devices/s3').val() === $uid)))"
         }
       }
     },

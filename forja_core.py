@@ -11691,6 +11691,31 @@ $('gModo').onclick=e=>{const b=e.target.closest('button');if(b)modo(b.dataset.m)
 PAGINA = PAGINA.replace("</body>", _GLOO_UI.replace("__GSPEC__", json.dumps(GLOO["SPEC"])).replace(
     "__GDEF__", json.dumps(GLOO["DEFAULTS"])).replace("__GPRE__", json.dumps(GLOO["PRESETS"])) + "</body>")
 
+# Ajuste móvil: barra superior, controles del visor y pestañas sin encimarse.
+_MOBILE_CSS = """
+h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;letter-spacing:1px}
+.brand{min-width:0;flex:1 1 0;overflow:hidden}
+.brand>div:last-child{min-width:0;overflow:hidden}
+.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:1.4px}
+.top{padding:calc(8px + env(safe-area-inset-top)) 12px 8px;gap:8px}
+.chips{gap:5px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:50%}
+.tag{font-size:10.5px;padding:4px 8px}
+@media(max-width:600px){
+ .hud.tl{top:10px;left:10px;right:auto;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 156px)}
+ .hud.tr{top:10px;right:10px;gap:6px}
+ .hud.tr .ib{width:36px;height:36px;border-radius:11px}
+ .hud .pill{padding:5px 10px;font-size:11px}
+ .tabs,.cats{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ main{padding:10px 10px 0;gap:12px}
+ .panel{padding:10px}
+ .file{padding:10px}
+ .btns{gap:8px}
+ .primary{font-size:14px;padding:13px}
+ .ghost{padding:13px 12px}
+}
+"""
+PAGINA = PAGINA.replace("</head>", "<style>" + _MOBILE_CSS + "</style></head>", 1)
+
 
 def carpeta_salida():
     for d in (os.path.expanduser("~/storage/downloads"), "/sdcard/Download"):
