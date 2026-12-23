@@ -1249,7 +1249,7 @@ function reduceFoto(im,w,h){let src=im,sw=im.width,sh=im.height;
  while(sw/2>=w&&sh/2>=h){const c=document.createElement('canvas');sw=Math.max(w,Math.floor(sw/2));sh=Math.max(h,Math.floor(sh/2));c.width=sw;c.height=sh;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,sw,sh);src=c}
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);return x.getImageData(0,0,w,h).data}
 function cuantizaHQ(){const im=fotoImg;if(!im)return;
- const r=Math.min(fotoN/im.width,fotoN/im.height),w=Math.max(2,Math.round(im.width*r)),h=Math.max(2,Math.round(im.height*r));
+ const NQ=Math.min(fotoN,64),r=Math.min(NQ/im.width,NQ/im.height),w=Math.max(2,Math.round(im.width*r)),h=Math.max(2,Math.round(im.height*r));
  const d=reduceFoto(im,w,h),b=new Float32Array(w*h*3),c16=new Array(w*h).fill(0);
  for(let i=0;i<w*h;i++){b[i*3]=d[i*4];b[i*3+1]=d[i*4+1];b[i*3+2]=d[i*4+2]}
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(d[i*4+3]<128)continue;const q=[0,0,0];
@@ -1259,7 +1259,7 @@ function cuantizaHQ(){const im=fotoImg;if(!im)return;
  const u=[];for(let i=0;i<w*h;i+=2)u.push(c16[i]+(c16[i+1]||0)*65536);
  cfg.foto_hq={w,h,u}}
 function fotoCarga(f){const u=URL.createObjectURL(f),im=new Image();
- im.onload=()=>{fotoImg=im;cuantiza();URL.revokeObjectURL(u);msg('Foto lista ('+cfg.foto.w+'x'+cfg.foto.h+'). Elige el plano y ajusta tamaño; luego toca Generar.','ok');render();shader()};
+ im.onload=()=>{fotoImg=im;Object.assign(cfg,{foto_fit:true,foto_plano:'uv',foto_esc:1,foto_x:0,foto_y:0,foto_rep:false});cuantiza();URL.revokeObjectURL(u);msg('Foto lista ('+cfg.foto.w+'x'+cfg.foto.h+'). Elige el plano y ajusta tamaño; luego toca Generar.','ok');render();shader()};
  im.onerror=()=>msg('No pude leer esa imagen.','er');im.src=u}
 function fotoPrev(p){const hq=cfg.foto_hq,ft=hq||cfg.foto,c=document.createElement('canvas');c.width=ft.w;c.height=ft.h;const x=c.getContext('2d'),id=x.createImageData(ft.w,ft.h);
  if(hq){for(let i=0;i<hq.w*hq.h;i++){const t=hq.u[i>>1],v=(i&1)?Math.floor(t/65536):t%65536;if(!((v>>15)&1)){id.data[i*4+3]=0;continue}
@@ -1314,14 +1314,13 @@ else if(tab=='tam'){const b=el('div','big');o.appendChild(b);slider(b,'Escala de
  const r=el('button','btn','Reiniciar tamaño');r.style.marginTop='10px';r.onclick=()=>{cfg.tamano=1;cfg.estira_x=cfg.estira_y=cfg.estira_z=1;['tamano','estira_x','estira_y','estira_z'].forEach(syncUI)};o.appendChild(r)}
 else if(tab=='ant'){o.appendChild(el('p','hint','La antena sube siempre hacia el cielo, sin importar cómo esté girada el arma.'));
  toggle(o,'Activar antena','Sube la parte de arriba del arma','antena');
- const pr=el('div','presets');[['Súper fina',.003],['Línea fina',.015],['Normal',.15],['Gruesa',.6]].forEach(([n,v])=>opt(pr,n,Math.abs(cfg.antena_fino-v)<.001,()=>{cfg.antena=true;cfg.antena_fino=v;render();shader()}));o.appendChild(pr);
+ const pr=el('div','presets');[['Súper fina',.003]].forEach(([n,v])=>opt(pr,n,Math.abs(cfg.antena_fino-v)<.001,()=>{cfg.antena=true;cfg.antena_fino=v;render();shader()}));o.appendChild(pr);
  o.appendChild(el('h3',null,'Altura (escribe los metros que quieras)'));
  const nu=el('input');nu.type='number';nu.inputMode='decimal';nu.min=0;nu.step='any';nu.value=cfg.antena_altura;
  nu.style.cssText='width:100%;padding:14px;font-size:20px;font-weight:700;border-radius:12px;background:var(--s2);border:1px solid var(--a);color:var(--a);outline:0';
  nu.onchange=()=>{const v=parseFloat(nu.value.replace(',','.'));if(v>=0){cfg.antena_altura=Math.min(v,10000);cfg.antena=true;render();shader()}else nu.value=cfg.antena_altura};o.appendChild(nu);
  slider(o,'Grosor','Menos = más fina','antena_fino',.002,1.5,{step:.001,sh:false});
- slider(o,'Desde dónde sale','Si no aparece, bájalo','antena_inicio',-.5,.3,{step:.01,sh:false});
- const g=el('div','colors');colorPick(g,'Color de la antena','antena_color');o.appendChild(g)}
+ slider(o,'Desde dónde sale','Si no aparece, bájalo','antena_inicio',-.5,.3,{step:.01,sh:false})}
 else if(tab=='dist'){o.appendChild(el('p','hint','Lejos el arma se ve más grande para que se note; cerca vuelve a su tamaño normal.'));
  toggle(o,'Agrandar con la distancia','Se calcula en el juego según la cámara','dist_activar');
  slider(o,'Tamaño normal hasta','Metros: desde aquí empieza a crecer','dist_cerca',0,60,{step:.5,sh:false});
