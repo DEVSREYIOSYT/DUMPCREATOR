@@ -12,10 +12,13 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response, PlainTextRes
 
 import forja_core as core
 
-try:
-    from .shell import SHELL_HTML
-except ImportError:
-    from shell import SHELL_HTML
+import importlib.util as _ilu
+
+_shell_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shell.py")
+_spec = _ilu.spec_from_file_location("forja_shell", _shell_path)
+_shell = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_shell)
+SHELL_HTML = _shell.SHELL_HTML
 
 app = FastAPI(title="FORJA DRAKENX7", docs_url=None, redoc_url=None)
 
@@ -37,6 +40,11 @@ def error(message, status=400):
 
 @app.get("/", response_class=HTMLResponse)
 async def home():
+    return HTMLResponse(SHELL_HTML)
+
+
+@app.get("/admin", response_class=HTMLResponse)
+async def admin_page():
     return HTMLResponse(SHELL_HTML)
 
 
@@ -204,6 +212,8 @@ async def vercel_route_fallback(full_path: str, request: Request):
             return await home()
         if path == "/app":
             return await core_page()
+        if path == "/admin":
+            return await admin_page()
         if path == "/health":
             return await health()
         if path == "/glb":
@@ -234,5 +244,5 @@ async def vercel_route_fallback(full_path: str, request: Request):
         "error": "Ruta no reconocida por FORJA DRAKENX7.",
         "ruta_recibida": request.url.path,
         "metodo": request.method,
-        "rutas": ["/", "/app", "/health", "/tpl", "/glb", "/shader", "/generar", "/gloo/shader", "/gloo/generar"],
+        "rutas": ["/", "/admin", "/app", "/health", "/tpl", "/glb", "/shader", "/generar", "/gloo/shader", "/gloo/generar"],
     }, status_code=404)
