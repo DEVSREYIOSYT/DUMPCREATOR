@@ -167,3 +167,57 @@ async def generate_gloo(request: Request):
 @app.get("/health")
 async def health():
     return {"ok": True, "app": "FORJA DRAKENX7", "modes": ["Armas", "Gloo FF MAX"]}
+
+
+# Compatibilidad con rewrites de Vercel que pueden entregar la ruta con
+# prefijos internos (/api/index.py/...) o con barra final.
+@app.api_route("/{full_path:path}", methods=["GET", "POST", "HEAD", "OPTIONS"])
+async def vercel_route_fallback(full_path: str, request: Request):
+    path = request.url.path or "/"
+    path = path.split("?", 1)[0].rstrip("/") or "/"
+
+    # Algunas configuraciones/proxies conservan el nombre de la función
+    # dentro del path. Quitarlo permite resolver las mismas rutas públicas.
+    for prefix in ("/api/index.py", "/api/index"):
+        if path == prefix:
+            path = "/"
+            break
+        if path.startswith(prefix + "/"):
+            path = path[len(prefix):]
+            break
+
+    if request.method in ("GET", "HEAD"):
+        if path in ("/", "/index", "/index.html"):
+            return await home()
+        if path == "/health":
+            return await health()
+        if path == "/glb":
+            return await model_glb()
+        if path == "/tpl":
+            return await template(request)
+        # La interfaz es una aplicación de una sola página. Si Vercel
+        # entrega una ruta web desconocida, devolver la interfaz evita
+        # mostrar el JSON Not Found al abrir el sitio.
+        if path not in ("/favicon.ico", "/robots.txt"):
+            return await home()
+        return Response(status_code=204)
+
+    if request.method == "OPTIONS":
+        return Response(status_code=204, headers={"Allow": "GET, POST, OPTIONS"})
+
+    if request.method == "POST":
+        if path == "/shader":
+            return await shader(request)
+        if path == "/generar":
+            return await generate_weapon(request)
+        if path == "/gloo/shader":
+            return await gloo_shader(request)
+        if path == "/gloo/generar":
+            return await generate_gloo(request)
+
+    return JSONResponse({
+        "error": "Ruta no reconocida por FORJA DRAKENX7.",
+        "ruta_recibida": request.url.path,
+        "metodo": request.method,
+        "rutas": ["/", "/health", "/tpl", "/glb", "/shader", "/generar", "/gloo/shader", "/gloo/generar"],
+    }, status_code=404)
