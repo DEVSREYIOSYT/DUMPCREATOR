@@ -8879,44 +8879,60 @@ _JS_V16 = r"""<script>
    const n=$('nTpl');if(n)n.textContent=v+' (integrada)';
   }
   return gen0(prueba)};
- (async function(){
- const M=[['mp40','MP40 Cobra Evo','#00e5ff','Cobra · MP40'],['alok','Alok FF','#ff2a6d','Personaje · FF'],['g36','G36 Madbionic','#f59e0b','Fusil · G36']];
- const ICO='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg>';
- const css='#modelBar{margin:10px 12px 4px;padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(17,27,50,.9),rgba(8,13,26,.95));border:1px solid rgba(0,229,255,.18);box-shadow:0 18px 40px -20px #000,inset 0 1px 0 rgba(255,255,255,.05);font-family:Inter,system-ui,sans-serif;color:#e8f1ff;position:relative;overflow:hidden}'+
- '#modelBar:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#8b5cf6,transparent)}'+
- '#modelBar .mb-h{display:flex;align-items:center;gap:8px;font:700 11px Orbitron,system-ui;letter-spacing:1.4px;text-transform:uppercase;color:#7dd3fc;margin-bottom:10px}'+
- '#modelBar .mb-h span.st{margin-left:auto;font:600 11px Inter,system-ui;letter-spacing:.2px;text-transform:none;color:#8ea3c7}'+
- '#modelBar .mb-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'+
- '#modelBar button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:#0c1528;color:#e8f1ff;cursor:pointer;text-align:left;font:700 12px Inter,system-ui;min-width:0;transition:.2s}'+
- '#modelBar button:hover{border-color:var(--c)}'+
- '#modelBar button small{font:500 10px Inter,system-ui;color:#8ea3c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'+
- '#modelBar button .dot{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}'+
- '#modelBar button.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 20px -4px var(--c);background:linear-gradient(160deg,#0f1d36,#0a1222)}'+
- '@media(max-width:420px){#modelBar .mb-l{grid-template-columns:1fr}}';
+ (function(){
+ const M=[['mp40','MP40 Cobra Evo','#00e5ff','Cobra · MP40'],['alok','Alok FF','#ff2a6d','Personaje · Free Fire'],['g36','G36 Madbionic','#f59e0b','Fusil · G36']];
+ const S='width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+ const ICON='<svg '+S+'><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22V12"/></svg>';
+ const UP='<svg '+S+'><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>';
+ const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+ let actual=null;
+ const css='#glbSel{position:fixed;inset:0;z-index:99999;background:#02040add;backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:14px;font-family:Inter,system-ui,sans-serif;color:#e8f1ff}'+
+ '@media(min-width:600px){#glbSel{align-items:center}}'+
+ '#glbSel .sh{width:min(420px,100%);padding:18px;border-radius:22px;background:linear-gradient(160deg,#111c35,#070c18);border:1px solid #00e5ff33;box-shadow:0 30px 80px -20px #000,0 0 40px -12px #00e5ff44;position:relative;overflow:hidden}'+
+ '#glbSel .sh:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#8b5cf6,transparent)}'+
+ '#glbSel .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}'+
+ '#glbSel .hd b{display:block;font:700 15px Orbitron,system-ui;letter-spacing:1px;color:#e0faff}'+
+ '#glbSel .hd small{color:#8ea3c7;font-size:12px}'+
+ '#glbSel .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#00e5ff22,#8b5cf622);box-shadow:inset 0 0 0 1px #00e5ff44;color:#67e8f9}'+
+ '#glbSel button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin:0 0 8px;border-radius:15px;border:1px solid #17305a;background:#0a1426;color:#e8f1ff;cursor:pointer;text-align:left;font:inherit;transition:.18s}'+
+ '#glbSel button:hover{border-color:var(--c,#00e5ff);box-shadow:0 0 18px -6px var(--c,#00e5ff);transform:translateY(-1px)}'+
+ '#glbSel button .ic{color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,transparent),transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}'+
+ '#glbSel button .tx{flex:1;min-width:0;display:flex;flex-direction:column}'+
+ '#glbSel button .tx b{font-size:14px;font-weight:700}'+
+ '#glbSel button .tx small{font-size:11px;color:#8ea3c7;margin-top:2px}'+
+ '#glbSel button .ok{color:#34d399;display:grid;place-items:center}'+
+ '#glbSel button.cur{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}'+
+ '#glbSel button.up{border-style:dashed;border-color:#00e5ff55;background:transparent;color:#7dd3fc;justify-content:center;font-weight:600;font-size:13px}'+
+ '#glbSel button.cancel{justify-content:center;background:transparent;border-color:transparent;color:#8ea3c7;margin:4px 0 0;font-size:13px}';
  const sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
- const bar=document.createElement('div');bar.id='modelBar';
- bar.innerHTML='<div class="mb-h">'+ICO+'<span>Modelo 3D</span><span class="st" id="mbSt">Cargando…</span></div><div class="mb-l"></div>';
- const list=bar.querySelector('.mb-l');
- const marcar=k=>bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k===k));
+
  const cargar=async k=>{
   const m=M.find(x=>x[0]===k);
-  try{
-   const b=await (await fetch('/glb?m='+k)).arrayBuffer();
-   const f=new File([b],m[1].replace(/ /g,'_')+'.glb');
-   $('glb').onchange({target:{files:[f]}});
-   marcar(k);
-   bar.querySelector('#mbSt').textContent='Listo';
-  }catch(_){ bar.querySelector('#mbSt').textContent='Error al cargar'; }
+  const b=await (await fetch('/glb?m='+k)).arrayBuffer();
+  const f=new File([b],m[1].replace(/ /g,'_')+'.glb');
+  $('glb').onchange({target:{files:[f]}});
+  actual=k;
  };
- M.forEach(([k,lab,c,sub])=>{
-  const b=document.createElement('button');
-  b.dataset.k=k;b.style.setProperty('--c',c);
-  b.innerHTML='<span class="dot"></span><span>'+lab+'</span><small>'+sub+'</small>';
-  b.onclick=()=>cargar(k);
-  list.appendChild(b);
- });
- document.body.prepend(bar);
- cargar('mp40');
+ function selector(){
+  const o=document.createElement('div');o.id='glbSel';
+  const rows=M.map(([k,lab,c,sub])=>
+   '<button data-k="'+k+'" style="--c:'+c+'" class="'+(k===actual?'cur':'')+'"><span class="ic">'+ICON+'</span><span class="tx"><b>'+lab+'</b><small>'+sub+'</small></span>'+(k===actual?'<span class="ok">'+CHK+'</span>':'')+'</button>'
+  ).join('');
+  o.innerHTML='<div class="sh"><div class="hd"><span class="ic">'+ICON+'</span><div><b>ARMA 3D</b><small>Elige el modelo para el generador</small></div></div>'+rows+
+   '<button class="up" data-k="__up">'+UP+'<span>Subir mi propio .glb</span></button><button class="cancel" data-k="">Cancelar</button></div>';
+  o.addEventListener('click',async e=>{
+   const b=e.target.closest('button');
+   if(!b){ if(e.target===o) o.remove(); return; }
+   const k=b.dataset.k; o.remove();
+   if(k==='__up'){ $('glb').click(); return; }
+   if(!k) return;
+   try{ await cargar(k); }catch(_){ $('nGlb').textContent='No pude cargar ese modelo'; }
+  });
+  document.body.appendChild(o);
+ }
+ // Al tocar "Arma 3D" se abren directo las opciones (no el explorador de archivos)
+ $('fGlb').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selector();},true);
+ cargar('mp40').catch(()=>{});
 })();
 })();
 </script></body></html>"""
