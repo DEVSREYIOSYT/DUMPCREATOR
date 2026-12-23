@@ -82,9 +82,10 @@ async def template(request: Request):
 
 
 @app.get("/glb")
-async def model_glb():
+async def model_glb(request: Request):
     try:
-        return Response(core.glb_bytes(), media_type="model/gltf-binary",
+        modelo = request.query_params.get("m", "mp40")
+        return Response(core.glb_bytes(modelo), media_type="model/gltf-binary",
                         headers={"Cache-Control": "public, max-age=3600"})
     except Exception as exc:
         return error(exc, 500)
@@ -217,7 +218,7 @@ async def vercel_route_fallback(full_path: str, request: Request):
         if path == "/health":
             return await health()
         if path == "/glb":
-            return await model_glb()
+            return await model_glb(request)
         if path == "/tpl":
             return await template(request)
         # La interfaz es una aplicación de una sola página. Si Vercel
