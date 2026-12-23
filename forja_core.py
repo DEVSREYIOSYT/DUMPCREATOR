@@ -1302,7 +1302,7 @@ function render(){const tb=$('tabs');tb.innerHTML='';
 for(const k in T){let c=LISTA[k]?cfg[LISTA[k]].length:0;if((k=='ant'&&cfg.antena)||(k=='dist'&&cfg.dist_activar))c='•';const b=el('button','tab'+(tab==k?' on':''));b.innerHTML=(TI[k]||'')+'<span>'+T[k]+'</span>';if(c)b.appendChild(el('em',null,c));b.onclick=()=>{tab=k;render()};tb.appendChild(b)}
 $('busq').style.display=LISTA[tab]?'':'none';
 const o=$('body');o.innerHTML='';
-if(LISTA[tab]){if(tab=='base')fotoUI(o);listaUI(o)}
+if(LISTA[tab]){listaUI(o)}
 else if(tab=='nombre')nombreUI(o)
 else if(tab=='color'){const g=el('div','colors');colorPick(g,'Color A','color_a');colorPick(g,'Color B','color_b');colorPick(g,'Color C','color_c');colorPick(g,'Tinte final','tinte');o.appendChild(g);
  const r=el('button','btn');r.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/></svg>Colores al azar';r.style.marginTop='12px';r.onclick=()=>{paletaAzar();render();shader()};o.appendChild(r);

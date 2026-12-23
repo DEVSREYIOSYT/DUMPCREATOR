@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "keys": {
+      ".read": "auth != null && auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73'",
+      "$k": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73'",
+        "usedBy": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73')",
+        "license": {
+          ".write": "auth != null && (auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73' || (auth.uid === $uid && root.child('keys').child(newData.child('key').val()).child('usedBy').val() === $uid))",
+          ".validate": "newData.hasChildren(['key','expires']) && (auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73' || newData.child('expires').val() <= now + root.child('keys').child(newData.child('key').val()).child('days').val() * 86400000 + 3600000)"
+        }
+      }
+    },
+    "notices": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73'"
+    },
+    "updates": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.uid === 'yblhPd5u7mT11cVnlXVuAotMTr73'",
+      "content": {
+        ".validate": "newData.isString() && newData.val().length < 9000000"
+      }
+    }
+  }
+}
