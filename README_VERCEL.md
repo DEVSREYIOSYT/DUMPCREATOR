@@ -13,7 +13,7 @@
 - `/admin`: inicio de sesión del administrador (correo y contraseña) y panel.
 - `/health`, `/tpl`, `/glb`, `/shader`, `/generar`, `/gloo/shader`, `/gloo/generar`: rutas técnicas del motor.
 
-Abajo a la derecha de la entrada hay un enlace discreto `_admin` que lleva a `/admin`.
+El admin se abre escribiendo `/admin` en la dirección del navegador.
 
 ## 1. Configurar Firebase (una sola vez)
 1. Entra a https://console.firebase.google.com y abre el proyecto `web-dump-creator`.
