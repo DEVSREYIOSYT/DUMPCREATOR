@@ -46,8 +46,6 @@ label.f{display:block;font-size:12px;color:var(--m);margin:0 0 6px;letter-spacin
 .notice.info{border-left-color:var(--a)}
 .notice h3{font-size:13px;margin-bottom:4px}
 .notice p{margin:0;color:#cbd5e1;font-size:14px;white-space:pre-wrap}
-.hidden-admin{position:fixed;right:10px;bottom:8px;background:none;border:0;color:#0b1220;font:500 10px ui-monospace,monospace;cursor:pointer;padding:10px;letter-spacing:.5px;opacity:1}
-.hidden-admin:hover,.hidden-admin:focus{color:#14233d}
 .back{background:none;border:0;color:var(--m);font:500 13px Inter;cursor:pointer;margin-top:16px}
 .back:hover{color:var(--a)}
 /* generador */
@@ -123,7 +121,7 @@ td code{font:600 13px ui-monospace,monospace;color:#e0faff}
    <div class="msg" id="keyMsg"></div>
   </div>
  </div>
- <button class="hidden-admin" id="admLink">_admin</button>
+ 
 </section>
 
 <!-- ===== 2. LOGIN ADMIN (oculto) ===== -->
@@ -346,7 +344,6 @@ $("dlPill").onclick = async () => {
 $("logoutLic").onclick = async () => { await signOut(auth); location.href = "/"; };
 
 /* ---------- admin oculto ---------- */
-$("admLink").onclick = () => { location.href = "/admin"; };
 $("admBack").onclick = () => { location.href = "/"; };
 $("admForm").addEventListener("submit", async e => {
   e.preventDefault(); $("admMsg").textContent = "";
