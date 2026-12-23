@@ -27,3 +27,7 @@
 - El adaptador limita los cuerpos JSON a 4 MB para evitar superar el límite de solicitudes de funciones serverless.
 - Las vistas 3D usan WebGL del navegador. En Android se recomienda Chrome actualizado.
 - El proyecto conserva el motor Python y las opciones originales; el adaptador cambia la forma de servirlo, no convierte el motor a JavaScript.
+
+
+### Corrección importante del enrutamiento
+La regla de Vercel ahora conserva la ruta pública en el parámetro `route`. Esto evita que las peticiones POST de `/shader`, `/generar`, `/gloo/shader` y `/gloo/generar` lleguen al adaptador como si todas fueran `/api/index.py`. Después de reemplazar los archivos en GitHub, realiza un nuevo Deploy en Vercel.
