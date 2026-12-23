@@ -46,8 +46,8 @@ label.f{display:block;font-size:12px;color:var(--m);margin:0 0 6px;letter-spacin
 .notice.info{border-left-color:var(--a)}
 .notice h3{font-size:13px;margin-bottom:4px}
 .notice p{margin:0;color:#cbd5e1;font-size:14px;white-space:pre-wrap}
-.hidden-admin{position:fixed;right:14px;bottom:10px;background:none;border:0;color:#3a4d70;font:500 12px ui-monospace,monospace;cursor:pointer;padding:6px;opacity:.55;letter-spacing:.5px}
-.hidden-admin:hover{opacity:1;color:var(--a)}
+.hidden-admin{position:fixed;right:10px;bottom:8px;background:none;border:0;color:#0b1220;font:500 10px ui-monospace,monospace;cursor:pointer;padding:10px;letter-spacing:.5px;opacity:1}
+.hidden-admin:hover,.hidden-admin:focus{color:#14233d}
 .back{background:none;border:0;color:var(--m);font:500 13px Inter;cursor:pointer;margin-top:16px}
 .back:hover{color:var(--a)}
 /* generador */
