@@ -173,7 +173,10 @@ async def health():
 # prefijos internos (/api/index.py/...) o con barra final.
 @app.api_route("/{full_path:path}", methods=["GET", "POST", "HEAD", "OPTIONS"])
 async def vercel_route_fallback(full_path: str, request: Request):
-    path = request.url.path or "/"
+    # Vercel rewrites can replace the visible URL with /api/index.py.
+    # vercel.json forwards the original public path in the `route` query.
+    # Prefer that value so POST /gloo/generar is not mistaken for POST /.
+    path = request.query_params.get("route") or request.query_params.get("__route") or request.url.path or "/"
     path = path.split("?", 1)[0].rstrip("/") or "/"
 
     # Algunas configuraciones/proxies conservan el nombre de la función
