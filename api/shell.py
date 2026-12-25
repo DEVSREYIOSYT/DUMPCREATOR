@@ -215,6 +215,11 @@ dialog{background:linear-gradient(160deg,#111c35,#070c18);border-radius:22px}
 .kform .chip.on{background:linear-gradient(135deg,#00e5ff26,#8b5cf626);color:#e0faff;box-shadow:inset 0 0 0 1px #00e5ff99}
 .kform .btn{width:100%;height:52px;margin-top:4px}
 @media(max-width:420px){.kform .chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#gate h1{text-align:center;letter-spacing:2px;color:#66f5e3;text-shadow:0 0 24px #66f5e355}
+.glass{border-color:#66f5e34d;background-image:repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 8px)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{box-shadow:0 0 24px #00e5ff55}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
