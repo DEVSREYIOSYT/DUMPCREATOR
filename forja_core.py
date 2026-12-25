@@ -11782,6 +11782,36 @@ h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;lett
 PAGINA = PAGINA.replace("</head>", "<style>" + _MOBILE_CSS + "</style></head>", 1)
 
 
+
+# V23: catálogo depurado y materiales procedurales adicionales.
+for _alias in ("espejo_corredizo", "diagonal_infinita", "temblor_electrico"):
+    if _alias in ANIMS:
+        ANIMS.remove(_alias)  # conservar código para configuraciones antiguas
+_reg("base", [
+    ("obsidiana_fluida_v23", "Materiales V23", "float n=fbm(p*9.0+vec2(t*0.12,0.0)); float v=pow(1.0-abs(sin(p.x*18.0+p.y*9.0+n*5.0)),8.0); return mix(CA*0.12,CA*0.65,n)+CB*v;"),
+    ("titanio_cepillado_v23", "Materiales V23", "float g=noise21(p*vec2(180.0,7.0)); float h=pow(0.5+0.5*sin(p.y*12.0+p.x*3.0-t*0.7),5.0); return mix(CA*0.25,CB,g*0.55)+CB*h*0.7;"),
+    ("cristal_aurora_v23", "Materiales V23", "float n=fbm(p*6.0+vec2(0.0,t*0.15)); float v=0.5+0.5*sin(p.x*14.0+n*8.0-t); return mix(CA,CB,v)* (0.35+0.65*n)+CB*pow(v,12.0);"),
+])
+_reg("anim", [
+    ("respiracion_suave_v23", "Movimiento V23", "return (p-0.5)*(1.0+0.12*sin(t*1.4))+0.5;"),
+    ("flujo_organico_v23", "Movimiento V23", "return p+vec2(sin(p.y*9.0+t*1.5),sin(p.x*7.0-t*1.2))*0.045;"),
+])
+PROPS["_UseOutline"]["code"] = "col+=vec3(smoothstep(0.7,0.8,rim))*#V;"
+for _k in ("_OutlineColor", "_UseOutline", "_RimColor"):
+    PROPS[_k]["g"] = "Bordes y contorno"
+_V23_CSS = """
+:root{--bg:#080910;--s1:#111421;--s2:#171c2b;--s3:#242b40;--bd:#39435b;--a:#66f5e3;--b:#a78bfa;--mu:#aab5cf}
+body{background:radial-gradient(ellipse at 50% 0,#24334a 0,transparent 55%),repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 7px),var(--bg)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;background:#090c16ed}.brand{grid-column:2;justify-content:center;text-align:center;overflow:visible}.brand>div:last-child{overflow:visible}.chips{grid-column:3;justify-self:end;max-width:none}.top h1{font-size:clamp(13px,2.2vw,22px);letter-spacing:2px;color:var(--a)}
+.card,.viewer{border-color:#66f5e355;box-shadow:0 12px 35px #0008,inset 0 1px #ffffff12}.viewer{background:radial-gradient(ellipse at 50% 42%,#263c56,#0b1020 70%)}
+.panel .row,#gloo .row{border:1px solid #39435b;border-radius:12px;padding:12px;margin:7px 0;background:#101522}.opt,.btn,.cp{border-color:#43516b}.opt.on,.tab.on{box-shadow:0 0 16px #66f5e333}.opt,.btn,.ib{transition:transform .2s,box-shadow .2s,border-color .2s}.opt:hover,.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+.logo{animation:forgeGlow 3s ease-in-out infinite alternate}@keyframes forgeGlow{to{box-shadow:0 0 24px #66f5e388}}
+@media(max-width:600px){.top{grid-template-columns:1fr}.brand,.chips{grid-column:1;justify-self:center}.chips{justify-content:center}.brand .logo{width:30px;height:30px}.col-v{top:auto}.top h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+"""
+PAGINA = PAGINA.replace("</head>", "<style>" + _V23_CSS + "</style></head>", 1)
+PAGINA = PAGINA.replace("FORJA DE ARMAS</h1>", "FORJA DRAKENX7</h1>")
+
 def carpeta_salida():
     for d in (os.path.expanduser("~/storage/downloads"), "/sdcard/Download"):
         if os.path.isdir(d) and os.access(d, os.W_OK):
